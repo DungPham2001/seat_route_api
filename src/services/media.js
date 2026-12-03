@@ -34,7 +34,7 @@ async function upload(auth, body) {
 
 /** GET /media/:id: the bytes, whatever operator owns them. */
 async function read(id) {
-  const m = await tenant.unscoped(() => Media.findById(String(id)).lean());
+  const m = await tenant.unscoped(() => Media.findById(String(id)).lean().exec());
   if (!m) throw notFound();
   return m;
 }
