@@ -5,7 +5,8 @@
  * bookings paid in cash / transfer (busier at weekends and in recent weeks), fuel and toll costs, parcels on the
  * routes that have parcel rates, then every trip is completed. Everything goes through the real API (in-process),
  * then the timestamps are moved back to when it would have happened (payments before departure, arrival after).
- * Also sells a few seats on today's and tomorrow's trips. Refuses to run twice (looks for old payments).
+ * Also sells a few seats on today's and tomorrow's trips. Refuses to run twice (looks for old payments);
+ * ONLY_TODAY=1 skips the history and only sells today's and tomorrow's seats.
  */
 process.env.RATE_LIMIT = 'off';
 const mongoose = require('mongoose');
@@ -73,7 +74,7 @@ async function main() {
   const scoped = (fn) => tenant.run(op, fn);
 
   const old = T.localToUtc(T.addDays(T.today(), -21));
-  if (await scoped(() => models.PaymentRecord.exists({ recordedAt: { $lt: old } }))) {
+  if (!process.env.ONLY_TODAY && await scoped(() => models.PaymentRecord.exists({ recordedAt: { $lt: old } }))) {
     console.log('This operator already has history older than 3 weeks: nothing done.');
     return mongoose.disconnect();
   }
@@ -189,7 +190,7 @@ async function main() {
   }
 
   // a few days at a time
-  const queue = Array.from({ length: DAYS }, (_, i) => DAYS - i);
+  const queue = Array.from({ length: process.env.ONLY_TODAY ? 0 : DAYS }, (_, i) => DAYS - i);
   let done = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {
     while (queue.length) {
@@ -228,7 +229,7 @@ async function main() {
 
   // today: a few seats sold at the counter on today's and tomorrow's trips
   for (const date of process.env.SKIP_TODAY ? [] : [T.today(), T.addDays(T.today(), 1)]) {
-    const trips = (await call('get', `manage/trips?from=${date}&to=${date}&limit=100`)).items.filter((t) => t.status === 'scheduled');
+    const trips = (await call('get', `manage/trips?from=${date}&to=${date}&limit=100`)).items.filter((t) => ['scheduled', 'open'].includes(t.status));
     for (const trip of trips.slice(0, 5)) {
       const [from, to] = (trip.route?.name || '').split(' → ');
       if (!PLACES[from] || !PLACES[to]) continue;
