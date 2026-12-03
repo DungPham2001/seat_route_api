@@ -825,7 +825,7 @@ Xuất tệp: `GET /v1/manage/export?type=bookings|trips|reconciliation|parcels&
 | `operator` (203) | `name, description, phone, email, address, openText, representativeName, licenseNoText, website` |
 | `cancelPolicy` (205) | `tiers: [{hoursBefore, refundPercent}]`, `cancelFee`, `changeAllowedHoursBefore`, `changeFee`, `note` |
 | `rules` (206) | `items: [{ kind: luggage\|food\|pets\|children\|other, text }]` |
-| `system` (255) | `bookingLeadHours` (0-72, mặc định 4), `maxSeatsPerBooking` (mặc định 6), `bookDaysAhead` (mặc định 7), `reviewDeadlineMinutes` (mặc định 30), `driverRestMinutes`, `salesOpenDaysBefore`, `salesCloseMinutesBefore`, `lowFillPercent` |
+| `system` (255) | `maxSeatsPerBooking` (mặc định 6), `reviewDeadlineMinutes` (mặc định 30), `driverRestMinutes`, `lowFillPercent` |
 | `shuttle` (214) | `registerHoursBefore`, `feeRefundable`, `note` |
 | `loyalty` (230) | `enabled`, `earnPointsPer10k` (mặc định 1: cộng `total/10000` điểm khi duyệt đơn; **không đổi ra tiền**), `tiers: [{name, minPoints, benefitText}]` — Thành viên 0, Bạc 80, Vàng 200, Kim cương 500 |
 | `referral` (231) | `enabled`, `referrerPromotionId`, `referredPromotionId`, `maxPerReferrer` |
@@ -1206,6 +1206,21 @@ Danh sách: lọc: `category`.
 <!-- CRUD:END -->
 
 ---
+
+### Ảnh (ảnh xe, ảnh hoạt động nhà xe)
+
+Ảnh được lưu trên server; app tự thu nhỏ ảnh (khuyến nghị cạnh dài ≤ 1600px, JPEG ~80%) rồi gửi base64.
+
+| Method | Path | Mô tả |
+|---|---|---|
+| POST | `/manage/media` | Tải ảnh lên. Body `{ "data": "<base64>", "mime": "image/jpeg" }` (jpeg/png/webp, tối đa 3 MB). Trả `201 { id, url, mime, size }` |
+| DELETE | `/manage/media/:id` | Xóa file ảnh. `204` |
+| GET | `/media/:id` | **Công khai**, không cần token: trả ảnh, cache lâu dài. Dùng thẳng `url` ở trên cho `Image.network` |
+
+- **Ảnh xe:** trường `photos: string[]` (tối đa 8 URL) trong `/manage/vehicles` (tạo/sửa như các trường khác). Ảnh đầu tiên là ảnh bìa.
+- **Ảnh hoạt động nhà xe:** CRUD `/manage/company-photos`, mỗi ảnh có `{ id, url*, caption, takenOn (YYYY-MM-DD), sortOrder }`. Danh sách sắp theo `sortOrder` tăng dần rồi mới nhất trước.
+- `GET /manage/dashboard` có thêm `photos: [{ id, url, caption, takenOn }]` (tối đa 20) để hiện ở màn Tổng quan.
+- Nếu `url` bắt đầu bằng `/`, ghép với địa chỉ API.
 
 ## 11. Bảng nhãn hiển thị
 

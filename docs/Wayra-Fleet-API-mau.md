@@ -1373,13 +1373,9 @@ Hàng cấm: `GET/POST/DELETE /admin/prohibited-items {text}`.
   "updatedAt": "2026-11-22T12:27:15Z"
  },
  "system": {
-  "bookingLeadHours": 4,
   "maxSeatsPerBooking": 6,
-  "bookDaysAhead": 7,
   "reviewDeadlineMinutes": 30,
   "driverRestMinutes": 60,
-  "salesOpenDaysBefore": 7,
-  "salesCloseMinutesBefore": 240,
   "lowFillPercent": 30,
   "updatedAt": null
  },

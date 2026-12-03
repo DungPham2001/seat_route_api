@@ -129,8 +129,8 @@ test('catalog CRUD rules, CSV import preview, search, settings validation', asyn
   assert.equal(commit.body.created, 1);
   const s = h.expectOk(await h.api.get('admin/search?q=thai binh', admin));
   assert.ok(s.trips.length >= 1);
-  assert.equal((await h.api.put('admin/settings/system', { bookingLeadHours: 500 }, admin)).body.fields[0].code, 'out_of_range');
-  assert.equal(h.expectOk(await h.api.put('admin/settings/system', { bookingLeadHours: 3 }, admin)).bookingLeadHours, 3);
+  assert.equal((await h.api.put('admin/settings/system', { maxSeatsPerBooking: 500 }, admin)).body.fields[0].code, 'out_of_range');
+  assert.equal(h.expectOk(await h.api.put('admin/settings/system', { maxSeatsPerBooking: 3 }, admin)).maxSeatsPerBooking, 3);
   assert.equal(h.expectOk(await h.api.get('cancel-policy', admin)).cancelFee, 10000);
   assert.equal(h.expectOk(await h.api.get('cancel-policy', admin)).tiers[0].refundPercent, 100);
   const ob = h.expectOk(await h.api.get('admin/onboarding', admin));
@@ -174,4 +174,30 @@ test('trip repeats on weekdays for 4 weeks (skipping clashes); vehicles: shuttle
   assert.equal((await h.api.put(`manage/trips/${w.trip.id}/vehicle`, { vehicleId: v11.id }, admin)).body.code, 'seats_mismatch');
   const v9 = h.expectOk(await h.api.post('manage/vehicles', { type: 'limo', plateNo: '29B-333.33', layoutId: w.layout.id }, admin), 201);
   assert.equal(h.expectOk(await h.api.put(`manage/trips/${w.trip.id}/vehicle`, { vehicleId: v9.id }, admin)).vehicleId, v9.id);
+});
+
+test('pictures: upload, public read, vehicle photos, company photos on the dashboard', async () => {
+  const { token: admin } = await h.adminToken();
+  const w = await h.world(admin);
+  // 1x1 PNG
+  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const up = h.expectOk(await h.api.post('manage/media', { data: png, mime: 'image/png' }, admin), 201);
+  assert.match(up.url, new RegExp(`/v1/media/${up.id}$`));
+  const got = await h.request(h.app).get(`/v1/media/${up.id}`);
+  assert.equal(got.status, 200);
+  assert.equal(got.headers['content-type'], 'image/png');
+  assert.match(got.headers['cache-control'], /immutable/);
+  // wrong bytes for the type, or no data
+  assert.equal((await h.api.post('manage/media', { data: png, mime: 'image/jpeg' }, admin)).status, 400);
+  assert.equal((await h.api.post('manage/media', { mime: 'image/png' }, admin)).status, 400);
+
+  const v = h.expectOk(await h.api.patch(`manage/vehicles/${w.vehicle.id}`, { photos: [up.url] }, admin));
+  assert.deepEqual(v.photos, [up.url]);
+  h.expectOk(await h.api.post('manage/company-photos', { url: up.url, caption: 'Xe xuất bến sáng sớm', takenOn: T.today() }, admin), 201);
+  const d = h.expectOk(await h.api.get('manage/dashboard', admin));
+  assert.equal(d.photos.length, 1);
+  assert.equal(d.photos[0].caption, 'Xe xuất bến sáng sớm');
+
+  assert.equal((await h.request(h.app).delete(`/v1/manage/media/${up.id}`).set('Authorization', `Bearer ${admin}`)).status, 204);
+  assert.equal((await h.request(h.app).get(`/v1/media/${up.id}`)).status, 404);
 });

@@ -41,3 +41,9 @@ Trả lời `Wayra-Fleet-yeu-cau-BE.md`. Base URL giữ nguyên `https://seatrou
 * Đăng ký chỉ tạo nhà xe. Tài khoản hành khách cũ không đăng nhập được nữa (`403`). Các API phía khách trả `404` (bật lại bằng biến môi trường `CUSTOMERS_ENABLED=1` nếu cần).
 * **Đặt hộ khách:** `POST /manage/bookings { tripId, pickup, drop, seats, guest:{name,phone}, payMethod? }`. Có `payMethod` → đã thu tiền ngay. **Không có `payMethod`** → đặt trước, thu sau: đơn `confirmed`, `paid:false`, hiện ở mục "Chờ thu tiền", thu bằng `POST /manage/bookings/{id}/collect { method }`.
 * Đơn do chủ nhà xe tạo nên không còn đơn "chờ duyệt" hay "yêu cầu hủy" mới; các màn đó có thể trống.
+
+## Trả lời mục 2.3b của app
+1. **Bỏ kiểm tra `booking_closed`: đã xong và đã chạy trên production.** Đặt hộ (`POST /manage/bookings`) không còn bị chặn bởi giờ chạy hay số ngày. Chỉ từ chối khi chuyến `cancelled` / `running` / `completed` (`409 trip_not_on_sale`), hoặc hết ghế / ghế đã có người (`409 seat_conflict`). Chủ nhà xe đóng bán (`salesClosed`) chỉ chặn đặt phía khách, không chặn đặt hộ.
+2. **`bookingLeadHours`, `bookDaysAhead` đã bỏ** khỏi cấu hình `system` (cùng `salesOpenDaysBefore`, `salesCloseMinutesBefore`). `GET /admin/settings` không còn trả các khóa này; gửi lên sẽ bị bỏ qua.
+3. **`GET /manage/trips` trả cả chuyến sắp chạy và đã chạy trong ngày:** lọc theo ngày `from`/`to` (mặc định hôm nay → +6 ngày), không loại chuyến đã qua giờ. Dùng `tripStatus` (`scheduled | running | completed | cancelled`) để phân biệt.
+4. **Tự hủy đơn đã duyệt mà chưa trả tiền: không có và sẽ không có.** Đơn `confirmed` chưa thu chỉ được cảnh báo (`alerts[].kind = unpaid_soon` khi chuyến chạy trong 24 giờ) và nằm ở "Chờ thu tiền" cho tới khi chủ nhà xe thu tiền hoặc hủy tay.

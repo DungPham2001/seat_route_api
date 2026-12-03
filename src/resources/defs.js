@@ -142,6 +142,7 @@ add('vehicles', {
     status: { type: 'enum', values: ['active', 'maintenance', 'retired'], def: 'active' },
     defaultDriverId: { type: 'ref', ref: 'StaffMember' },
     amenities: { type: 'strings', max: 40, maxItems: 20 },
+    photos: { type: 'strings', max: 300, maxItems: 8 }, // picture URLs (POST /manage/media), the first one is the cover
     docDates: {
       type: 'objects', maxItems: 10,
       of: { kind: { type: 'enum', values: ['registration', 'insurance', 'other'], required: true }, label: { type: 'string', max: 80 }, expiresOn: { type: 'date', required: true } },
@@ -430,6 +431,19 @@ add('tripExpenses', {
     note: { type: 'string', max: 300 },
   },
   filters: ['category'], sort: { createdAt: 1 },
+});
+
+// ---------- company photos (overview gallery) ----------
+
+add('companyPhotos', {
+  model: 'CompanyPhoto', collection: 'company_photos', path: '/manage/company-photos', role: 'admin',
+  fields: {
+    url: { type: 'string', required: true, max: 300 }, // from POST /manage/media
+    caption: { type: 'string', max: 200 },
+    takenOn: { type: 'date' },
+    sortOrder: { type: 'int', def: 0, max: 10000 },
+  },
+  search: ['caption'], sort: { sortOrder: 1, createdAt: -1 }, pageSize: 100,
 });
 
 const models = Object.fromEntries(Object.values(R).map((r) => [r.def.model, r.model]));

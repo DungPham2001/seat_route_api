@@ -64,6 +64,13 @@ r.get('/jobs/run', h(async (req, res) => {
   res.json(await tenant.unscoped(() => jobs.run()));
 }));
 
+// Pictures: public by id (random UUID), cached forever by the app and proxies.
+r.get('/media/:id', h(async (req, res) => {
+  const m = await require('../services/media').read(req.params.id);
+  res.set({ 'Content-Type': m.mime, 'Content-Length': m.size, 'Cache-Control': 'public, max-age=31536000, immutable', 'Cross-Origin-Resource-Policy': 'cross-origin' });
+  res.end(Buffer.isBuffer(m.data) ? m.data : Buffer.from(m.data.buffer)); // .lean() gives a BSON Binary
+}));
+
 // ---------- signed in (both roles) ----------
 
 r.use(authenticate, scopeToOperator);

@@ -53,9 +53,7 @@ module.exports = {
    * (`PATCH /v1/admin/settings`); these are only the initial values.
    */
   defaults: {
-    bookingLeadHours: 4, // bookings close this many hours before departure (customers and counter bookings)
     maxSeatsPerBooking: 6,
-    bookDaysAhead: 7, // customers can book at most this many days ahead
     reviewDeadlineMinutes: 30, // a pending booking older than this is marked overdue in the admin queue
     driverRestMinutes: 60,
     shuttleRegisterHoursBefore: 3,
@@ -64,8 +62,6 @@ module.exports = {
     parcelUnclaimedHours: 24,
     parcelDefaultMaxKg: 100,
     parcelDefaultMaxPieces: 20,
-    salesCloseMinutesBefore: 240,
-    salesOpenDaysBefore: 7,
   },
 
   cronSecret: process.env.CRON_SECRET || '',

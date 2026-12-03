@@ -25,13 +25,9 @@ const DEFAULTS = {
   },
   rules: { items: [] }, // [{ kind: luggage|food|pets|children|other, text }]
   system: {
-    bookingLeadHours: D.bookingLeadHours,
     maxSeatsPerBooking: D.maxSeatsPerBooking,
-    bookDaysAhead: D.bookDaysAhead,
     reviewDeadlineMinutes: D.reviewDeadlineMinutes,
     driverRestMinutes: D.driverRestMinutes,
-    salesOpenDaysBefore: D.salesOpenDaysBefore,
-    salesCloseMinutesBefore: D.salesCloseMinutesBefore,
     lowFillPercent: 30,
   },
   shuttle: { registerHoursBefore: D.shuttleRegisterHoursBefore, feeRefundable: D.shuttleFeeRefundable, note: '' },
@@ -107,8 +103,8 @@ const V = {
   system(c, b) {
     const o = {};
     const ints = {
-      bookingLeadHours: [0, 72], maxSeatsPerBooking: [1, 16], bookDaysAhead: [1, 60], reviewDeadlineMinutes: [5, 2880],
-      driverRestMinutes: [0, 1440], salesOpenDaysBefore: [1, 365], salesCloseMinutesBefore: [0, 1440], lowFillPercent: [0, 100],
+      maxSeatsPerBooking: [1, 16], reviewDeadlineMinutes: [5, 2880],
+      driverRestMinutes: [0, 1440], lowFillPercent: [0, 100],
     };
     for (const [k, [min, max]] of Object.entries(ints)) if (b[k] !== undefined) o[k] = c.int(b, k, { required: true, min, max });
     return o;

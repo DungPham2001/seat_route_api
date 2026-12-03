@@ -530,7 +530,18 @@ const Waitlist = make('Waitlist', 'waitlist', {
   ...stamps,
 }, [[{ tripId: 1, status: 1, createdAt: 1 }, {}], [{ accountId: 1, createdAt: -1 }, {}]]);
 
+/** An uploaded picture (vehicle, company activity), stored in the database: Vercel has no disk. */
+const Media = make('Media', 'media', {
+  _id: String,
+  mime: { type: String, required: true },
+  size: { type: Number, required: true },
+  data: { type: Buffer, required: true },
+  createdBy: { type: String, default: null },
+  ...stamps,
+});
+
 module.exports = {
+  Media,
   Account, Session, PasswordReset, Receipt, RateHit, Setting,
   TripSeries, Trip, TripSeat, TripLog,
   Booking, Parcel, PaymentRecord, Refund, OrderEvent, OrderRequest,

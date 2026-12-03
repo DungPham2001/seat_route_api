@@ -178,6 +178,7 @@ async function dashboard(query) {
     topRoutes: top.routes,
     topHours: top.hours,
     alerts: await alerts(),
+    photos: (await models.CompanyPhoto.find({}).sort({ sortOrder: 1, createdAt: -1 }).limit(20).lean()).map((p) => ({ id: p._id, url: p.url, caption: p.caption || '', takenOn: p.takenOn || null })),
     updatedAt: iso(new Date()),
   };
 }

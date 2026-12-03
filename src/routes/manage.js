@@ -33,6 +33,11 @@ const json = (fn, status = 200) => h(async (req, res) => res.status(status).json
 // Everything under these prefixes is admin-only, whatever the method.
 r.use(['/manage', '/admin'], A);
 
+// ---------- pictures ----------
+const media = require('../services/media');
+r.post('/manage/media', json((req) => media.upload(req.auth, req.body), 201));
+r.delete('/manage/media/:id', noContent((req) => media.remove(req.auth, req.params.id)));
+
 // ---------- overview & inbox (118-156) ----------
 r.get('/manage/dashboard', json((req) => dashboard.dashboard(req.query)));
 r.get('/manage/inbox/counts', json(() => dashboard.inboxCounts()));

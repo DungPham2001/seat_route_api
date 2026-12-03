@@ -9,8 +9,7 @@
  * - Customer cancels a pending or a confirmed-but-unpaid booking -> cancelled at once, no refund. Cancels a booking that was
  *   already paid -> cancel_requested; the admin approves (seats freed, refund recorded by the cancellation tiers) or rejects.
  * - Counter bookings (cash, direct transfer, free) are confirmed and paid at once and take their seats as 'sold'.
- * - Bookings close `bookingLeadHours` (4) before departure, for customers and for the counter; customers book at most
- *   `bookDaysAhead` (7) days ahead and `maxSeatsPerBooking` (6) seats per booking.
+ * - Bookable at any time (no lead time, no days-ahead limit); `maxSeatsPerBooking` (6) seats per booking.
  *
  * Status: pending -> confirmed -> completed; side branches: rejected, cancel_requested, cancelled.
  */
