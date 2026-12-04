@@ -18,3 +18,12 @@
 | The Busy Hanoi Streets.jpg | Jrwooley6 | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:The_Busy_Hanoi_Streets.jpg |
 | LONG BIEN BUS STATION HA NOI VIETNAM FEB 2012 (6887089078).jpg | calflier001 | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:LONG_BIEN_BUS_STATION_HA_NOI_VIETNAM_FEB_2012_(6887089078).jpg |
 | Car Restoration Workshop (Unsplash).jpg | Igor Ovsyannykov igorovsyannykov | CC0 | https://commons.wikimedia.org/wiki/File:Car_Restoration_Workshop_(Unsplash).jpg |
+
+## Ảnh đại diện nhân viên (không lộ mặt người thật)
+
+| Dùng cho | Ảnh | Tác giả | Giấy phép | Nguồn |
+|---|---|---|---|---|
+| Tài xế Trần Văn Lái, Hoàng Đức Minh | Ten and Two.jpg | Eric | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Ten_and_Two.jpg |
+| Tài xế Lê Văn Xe | Volvo steering wheel.jpg | SamH | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Volvo_steering_wheel.jpg |
+| Tài xế Nguyễn Văn Tuấn | Car dashboard on highway (Unsplash).jpg | Arkady Lifshits overdriv3 | CC0 | https://commons.wikimedia.org/wiki/File:Car_dashboard_on_highway_(Unsplash).jpg |
+| Nhân viên Phạm Thị Quầy | Laptop on a desk (Unsplash).jpg | Aleksi Tappura a | CC0 | https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg |
