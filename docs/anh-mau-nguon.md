@@ -19,11 +19,14 @@
 | LONG BIEN BUS STATION HA NOI VIETNAM FEB 2012 (6887089078).jpg | calflier001 | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:LONG_BIEN_BUS_STATION_HA_NOI_VIETNAM_FEB_2012_(6887089078).jpg |
 | Car Restoration Workshop (Unsplash).jpg | Igor Ovsyannykov igorovsyannykov | CC0 | https://commons.wikimedia.org/wiki/File:Car_Restoration_Workshop_(Unsplash).jpg |
 
-## Ảnh đại diện nhân viên (không lộ mặt người thật)
+## Ảnh đại diện nhân viên
+
+Ảnh chân dung mẫu (người trong ảnh không phải nhân viên thật). Thay bằng ảnh nhân viên thật trước khi dùng công khai.
 
 | Dùng cho | Ảnh | Tác giả | Giấy phép | Nguồn |
 |---|---|---|---|---|
-| Tài xế Trần Văn Lái, Hoàng Đức Minh | Ten and Two.jpg | Eric | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Ten_and_Two.jpg |
-| Tài xế Lê Văn Xe | Volvo steering wheel.jpg | SamH | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Volvo_steering_wheel.jpg |
-| Tài xế Nguyễn Văn Tuấn | Car dashboard on highway (Unsplash).jpg | Arkady Lifshits overdriv3 | CC0 | https://commons.wikimedia.org/wiki/File:Car_dashboard_on_highway_(Unsplash).jpg |
-| Nhân viên Phạm Thị Quầy | Laptop on a desk (Unsplash).jpg | Aleksi Tappura a | CC0 | https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg |
+| Tài xế Trần Văn Lái | Old man holding camera (Unsplash).jpg | Kahar Saidyhalam kahar | CC0 | https://commons.wikimedia.org/wiki/File:Old_man_holding_camera_(Unsplash).jpg |
+| Tài xế Lê Văn Xe | Man with crossed arms (Unsplash).jpg | Warren Wong wflwong | CC0 | https://commons.wikimedia.org/wiki/File:Man_with_crossed_arms_(Unsplash).jpg |
+| Tài xế Nguyễn Văn Tuấn | Asian man face.jpg | Hillebrand Steve, U.S. Fish and Wildlife Service | Public domain | https://commons.wikimedia.org/wiki/File:Asian_man_face.jpg |
+| Tài xế Hoàng Đức Minh | Asian man and duffel (Unsplash).jpg | chuttersnap chuttersnap | CC0 | https://commons.wikimedia.org/wiki/File:Asian_man_and_duffel_(Unsplash).jpg |
+| Nhân viên Phạm Thị Quầy | Urban Street Outfit (Unsplash).jpg | Larm Rmah larm | CC0 | https://commons.wikimedia.org/wiki/File:Urban_Street_Outfit_(Unsplash).jpg |
