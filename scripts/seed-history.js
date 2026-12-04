@@ -6,7 +6,7 @@
  * routes that have parcel rates, then every trip is completed. Everything goes through the real API (in-process),
  * then the timestamps are moved back to when it would have happened (payments before departure, arrival after).
  * Also sells a few seats on today's and tomorrow's trips. Refuses to run twice (looks for old payments);
- * ONLY_TODAY=1 skips the history and only sells today's and tomorrow's seats.
+ * ONLY_TODAY=1 skips the history and only sells seats from today to 3 days ahead (40% paid at boarding).
  */
 process.env.RATE_LIMIT = 'off';
 const mongoose = require('mongoose');
@@ -101,7 +101,7 @@ async function main() {
   const stats = { trips: 0, reused: 0, bookings: 0, parcels: 0, errors: 0 };
   const touched = []; // { tripId, departAt, mins, bookingIds, parcelIds }
 
-  async function sell(trip, free, fill, when) {
+  async function sell(trip, free, fill, when, later = 0) {
     const target = Math.min(free.length, Math.round(9 * fill) - (9 - free.length));
     const seats = shuffle(free).slice(0, Math.max(0, target));
     const ids = [];
@@ -110,7 +110,8 @@ async function main() {
       const group = seats.splice(0, size);
       const who = pick(PEOPLE);
       const r = rand();
-      const pay = r < 0.03 ? { payMethod: 'free', compReason: 'Khách quen đi nhiều lần' } : { payMethod: r < 0.64 ? 'cash' : 'transfer' };
+      // `later`: share booked now and paid at boarding ("chờ thu")
+      const pay = rand() < later ? {} : r < 0.03 ? { payMethod: 'free', compReason: 'Khách quen đi nhiều lần' } : { payMethod: r < 0.64 ? 'cash' : 'transfer' };
       try {
         const b = await call('post', 'manage/bookings', {
           tripId: trip.id,
@@ -227,14 +228,14 @@ async function main() {
     }
   });
 
-  // today: a few seats sold at the counter on today's and tomorrow's trips
-  for (const date of process.env.SKIP_TODAY ? [] : [T.today(), T.addDays(T.today(), 1)]) {
+  // today and the next days: seats sold at the counter, some booked now and paid at boarding
+  for (const [i, date] of (process.env.SKIP_TODAY ? [] : [0, 1, 2, 3].map((d) => [d, T.addDays(T.today(), d)]))) {
     const trips = (await call('get', `manage/trips?from=${date}&to=${date}&limit=100`)).items.filter((t) => ['scheduled', 'open'].includes(t.status));
     for (const trip of trips.slice(0, 5)) {
       const [from, to] = (trip.route?.name || '').split(' → ');
       if (!PLACES[from] || !PLACES[to]) continue;
       const free = (await call('get', `manage/trips/${trip.id}/seats`)).seats.filter((s) => s.state === 'free' && LABELS.includes(s.label)).map((s) => s.label);
-      await sell(trip, free, 0.75, { from, to });
+      await sell(trip, free, [0.85, 0.8, 0.55, 0.35][i], { from, to }, 0.4);
     }
   }
 

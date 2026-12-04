@@ -203,6 +203,7 @@ add('staff', {
     status: { type: 'enum', values: ['active', 'left'], def: 'active' },
     payPerTrip: { type: 'money', def: 0 },
     note: { type: 'text', max: 1000 },
+    photoUrl: { type: 'string', max: 300 }, // portrait, from POST /manage/media
   },
   search: ['name', 'phone'], filters: ['kind', 'status', 'officeId'], sort: { name: 1 },
   dependents: [

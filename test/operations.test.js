@@ -176,7 +176,7 @@ test('trip repeats on weekdays for 4 weeks (skipping clashes); vehicles: shuttle
   assert.equal(h.expectOk(await h.api.put(`manage/trips/${w.trip.id}/vehicle`, { vehicleId: v9.id }, admin)).vehicleId, v9.id);
 });
 
-test('pictures: upload, public read, vehicle photos, company photos on the dashboard', async () => {
+test('pictures: upload, public read, vehicle and staff photos, company photos on the dashboard', async () => {
   const { token: admin } = await h.adminToken();
   const w = await h.world(admin);
   // 1x1 PNG
@@ -193,6 +193,8 @@ test('pictures: upload, public read, vehicle photos, company photos on the dashb
 
   const v = h.expectOk(await h.api.patch(`manage/vehicles/${w.vehicle.id}`, { photos: [up.url] }, admin));
   assert.deepEqual(v.photos, [up.url]);
+  const st = h.expectOk(await h.api.patch(`admin/staff/${w.driver.id}`, { photoUrl: up.url }, admin));
+  assert.equal(st.photoUrl, up.url);
   h.expectOk(await h.api.post('manage/company-photos', { url: up.url, caption: 'Xe xuất bến sáng sớm', takenOn: T.today() }, admin), 201);
   const d = h.expectOk(await h.api.get('manage/dashboard', admin));
   assert.equal(d.photos.length, 1);
